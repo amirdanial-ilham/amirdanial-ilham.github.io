@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Portfolio | Muhammad Amir Danial</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef6f5;--card:#fff;--text:#12282b;--muted:#48666a;--accent:#0b7a75;--on:#fff;--line:#c5dedb;--wave:11,122,117}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c2326;--card:#123034;--text:#eaf7f5;--muted:#a9c9c6;--accent:#5fe0c5;--on:#06201c;--line:#24494d;--wave:95,224,197}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.6 "Source Sans 3",sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+header,nav,main{max-width:960px;margin:auto;padding:0 20px}
+header{padding-top:72px;padding-bottom:40px}
+h1,h2,h3{font-family:Sora,sans-serif;line-height:1.2}
+h1{font-size:clamp(2rem,6vw,3.4rem);margin:0 0 12px}
+header p{max-width:60ch;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav button{font:600 16px "Source Sans 3",sans-serif;padding:10px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);cursor:pointer}
+nav button[aria-selected=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+main{padding-top:24px;padding-bottom:64px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+section[hidden]{display:none}
+h2{margin-top:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:600px}
+th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+mark{background:none;color:var(--accent);font-weight:600}
+</style>
+</head>
+<body>
+<canvas id="wave" aria-hidden="true"></canvas>
+<header>
+  <h1>Muhammad Amir Danial Bin Ilham</h1>
+  <p>A computer science student interested in internet computing, aspiring to become a Data Scientist.</p>
+</header>
+<nav role="tablist">
+  <button data-t="a">Background</button>
+  <button data-t="b">Career Exploration</button>
+  <button data-t="c">Selected Career</button>
+  <button data-t="d">Future Prospects</button>
+  <button data-t="e">Skills &amp; Gaps</button>
+  <button data-t="f">Development Plan</button>
+  <button data-t="g">Reflection</button>
+  <button data-t="h">Evidence &amp; References</button>
+</nav>
+<main>
+<section id="a">
+  <h2>My Academic Background, Interests and Career Direction</h2>
+  <p>My name is Muhammad Amir Danial Bin Ilham, a computer science student interested in internet computing. My skills include HTML and building websites. My personal strengths are <mark>[e.g. I enjoy solving problems]</mark>.</p>
+  <p>I am interested in work that involves data. I aim to start as a Junior Data Analyst and progress to become a Data Scientist.</p>
+</section>
+<section id="b">
+  <h2>Career Exploration</h2>
+  <div class="scroll"><table>
+    <tr><th>Item</th><th>Data Scientist</th><th>Security Analytics Specialist</th><th>Web Application Security Specialist</th></tr>
+    <tr><th>Responsibilities</th><td>Analyse data, build models, protect sensitive data</td><td>Analyse logs to detect threats</td><td>Test and fix web vulnerabilities</td></tr>
+    <tr><th>Technical skills</th><td>Python, SQL, statistics</td><td>SIEM, networking, Python</td><td>HTML/JavaScript, OWASP Top 10</td></tr>
+    <tr><th>Personal skills</th><td>Communication, critical thinking</td><td>Attention to detail, problem solving</td><td>Attention to detail, teamwork</td></tr>
+    <tr><th>Certifications</th><td>Google Advanced Data Analytics</td><td>CompTIA Security+, CySA+</td><td>CompTIA Security+, GWEB</td></tr>
+    <tr><th>Industries</th><td>Finance, healthcare, e-commerce</td><td>Banking, telecommunications, government</td><td>Software, fintech, e-commerce</td></tr>
+    <tr><th>Career progression</th><td>Junior Data Analyst, Data Scientist, Lead</td><td>Analyst, Specialist, Security Manager</td><td>Junior, Specialist, Security Architect</td></tr>
+  </table></div>
+</section>
+<section id="c">
+  <h2>Selected Career: Data Scientist</h2>
+  <p>I chose Data Scientist because I have enjoyed coding since I was young. This career relates to my computer science studies through <mark>[subjects, e.g. database or programming]</mark>.</p>
+  <p>Network security matters because data is transmitted and stored across networks. My security responsibilities may include controlling data access, keeping data transfers secure through encryption, protecting privacy and reporting suspicious activity.</p>
+</section>
+<section id="d">
+  <h2>Future Prospects and Emerging Developments</h2>
+  <h3>Artificial intelligence (AI)</h3>
+  <p>AI may automate parts of data analysis. I will need to learn how to check model results and protect training data from tampering or leaks.</p>
+  <h3>Privacy and regulations</h3>
+  <p>Requirements such as Malaysia’s PDPA make personal data protection increasingly important. I will need to understand access control, anonymisation and encryption.</p>
+</section>
+<section id="e">
+  <h2>Transferable Skills and Competency Gaps</h2>
+  <div class="scroll"><table>
+    <tr><th>Career requirement</th><th>My current capability</th><th>Evidence</th><th>Gap</th><th>Improvement needed</th></tr>
+    <tr><td>Web development</td><td>HTML, building websites</td><td>This portfolio website</td><td><mark>[fill in]</mark></td><td><mark>[fill in]</mark></td></tr>
+    <tr><td>Python and SQL</td><td><mark>[actual level]</mark></td><td><mark>[subject/project]</mark></td><td><mark>[fill in]</mark></td><td>Data analysis practice</td></tr>
+    <tr><td>Network security</td><td><mark>[actual level]</mark></td><td><mark>[subject/project]</mark></td><td><mark>[fill in]</mark></td><td>Introductory cybersecurity course</td></tr>
+  </table></div>
+</section>
+<section id="f">
+  <h2>Personal Career Development Plan</h2>
+  <div class="scroll"><table>
+    <tr><th>Goal</th><th>Action</th><th>Expected evidence</th><th>Timeline</th></tr>
+    <tr><td>Security fundamentals</td><td>Take an introductory cybersecurity course</td><td>Certificate</td><td>3 months</td></tr>
+    <tr><td>Python and SQL</td><td>Complete a data analysis project</td><td>GitHub repository</td><td>6 months</td></tr>
+    <tr><td>Certification</td><td>Complete Google Advanced Data Analytics</td><td>Certificate</td><td>9 months</td></tr>
+    <tr><td>Portfolio</td><td>Add new projects and certificates to this website</td><td>Updated GitHub site</td><td>Every 3 months</td></tr>
+    <tr><td>Practical experience</td><td>Apply for a data-related internship</td><td>Offer letter or internship report</td><td>12 months</td></tr>
+    <tr><td>Professional activities</td><td>Build a LinkedIn profile and join webinars</td><td>Profile, attendance certificates</td><td>12 months</td></tr>
+  </table></div>
+</section>
+<section id="g">
+  <h2>Personal Reflection</h2>
+  <h3>What did I learn about my selected career?</h3><p><mark>[my answer]</mark></p>
+  <h3>How has my understanding of network security changed?</h3><p><mark>[my answer]</mark></p>
+  <h3>Which existing skills could help me enter this career?</h3><p><mark>[my answer]</mark></p>
+  <h3>What is my most important competency gap?</h3><p><mark>[my answer]</mark></p>
+  <h3>What is the first action I am committed to taking?</h3><p><mark>[my answer]</mark></p>
+</section>
+<section id="h">
+  <h2>Supporting Evidence and References</h2>
+  <ul>
+    <li>Job advertisements: <mark>[screenshot, link, access date]</mark></li>
+    <li>Certification requirements: <mark>[official website link]</mark></li>
+    <li>Industry reports: <mark>[title, publisher, link]</mark></li>
+    <li>Personal projects or certificates: <mark>[link or image]</mark></li>
+  </ul>
+</section>
+</main>
+<script>
+const tabs=[...document.querySelectorAll('nav button')];
+function show(id){
+  document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==id);
+  tabs.forEach(b=>{b.setAttribute('role','tab');b.setAttribute('aria-selected',b.dataset.t===id)});
+}
+tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));
+show('a');
+
+/* Background: data dot wave */
+const c=document.getElementById('wave'),x=c.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t=0;
+function size(){c.width=innerWidth;c.height=innerHeight}
+function draw(){
+  x.clearRect(0,0,c.width,c.height);
+  const rgb=getComputedStyle(document.documentElement).getPropertyValue('--wave');
+  for(let r=0;r<14;r++){
+    x.fillStyle=`rgba(${rgb},${.08+r*.022})`;
+    for(let i=0;i<=c.width;i+=18){
+      const y=c.height*.5+r*c.height*.035+Math.sin(i*.008+t+r*.35)*38+Math.sin(i*.017-t*.7)*16;
+      x.fillRect(i,y,3,3);
+    }
+  }
+  t+=.012;
+  if(!still)requestAnimationFrame(draw);
+}
+addEventListener('resize',()=>{size();if(still)draw()});
+size();draw();
+</script>
+</body>
+</html>
