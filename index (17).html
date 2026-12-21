@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Portfolio | Muhammad Amir Danial</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07041a;--card:rgba(22,12,52,.82);--text:#f4efff;--muted:#bbb0dc;--pink:#f052e0;--cyan:#56d4ff;--line:#4a2c7e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 600px at 85% 0,#3b0f6b 0,transparent 70%),radial-gradient(700px 500px at 0 45%,#10245e 0,transparent 70%),var(--bg);color:var(--text);font:18px/1.6 "Source Sans 3",sans-serif;overflow-x:hidden}
+h1,h2,h3,nav button,.tag,.btn{font-family:"Chakra Petch",sans-serif}
+h1,h2,h3{line-height:1.15}
+.wrap,header,main{max-width:1080px;margin:auto;padding:0 22px}
+header{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:end;padding-top:40px;border-bottom:1px solid var(--line)}
+.intro{align-self:center;padding-bottom:40px}
+.tag{display:inline-block;border:1px solid var(--pink);border-radius:6px;padding:4px 12px;font-size:14px;letter-spacing:.1em}
+h1{font-size:clamp(2.2rem,5.4vw,3.9rem);margin:18px 0;text-shadow:0 0 24px rgba(240,82,224,.55)}
+header p{color:var(--muted);max-width:52ch}
+.btn{display:inline-block;margin:8px 10px 0 0;padding:11px 20px;border:1px solid var(--pink);border-radius:6px;color:var(--text);text-decoration:none;font-weight:600}
+.btn.fill{background:var(--pink);color:#17022b;box-shadow:0 0 22px rgba(240,82,224,.6)}
+.stage{position:relative;height:440px;max-width:1100px;margin:20px auto}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.qr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:var(--cyan);text-decoration:none;font-weight:600}
+.ring{position:relative;display:grid;place-items:center;width:240px;height:240px}
+.ring::before,.ring::after{content:"";position:absolute;border-radius:50%;border:3px solid transparent}
+.ring::before{inset:14px;border-top-color:var(--pink);border-bottom-color:var(--pink);box-shadow:0 0 24px rgba(240,82,224,.3);animation:spin 5s linear infinite}
+.ring::after{inset:0;border-left-color:var(--cyan);border-right-color:var(--line);animation:spin 9s linear infinite reverse}
+.ring svg{width:124px;height:124px}
+@keyframes spin{to{transform:rotate(360deg)}}
+nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px;background:rgba(7,4,26,.92);border-block:1px solid var(--line)}
+nav button{padding:8px 14px;border:1px solid var(--line);border-radius:6px;background:none;color:var(--muted);font-size:15px;cursor:pointer}
+nav button[aria-selected=true]{color:var(--text);border-color:var(--pink);background:rgba(240,82,224,.2);box-shadow:0 0 14px rgba(240,82,224,.5)}
+main{padding-top:30px;padding-bottom:50px;min-height:70vh}
+section[hidden]{display:none}
+section{animation:in .4s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+h2{font-size:1.7rem}h2::after{content:"_";color:var(--pink)}
+h3{color:var(--cyan);margin-top:0}
+mark{background:rgba(86,212,255,.12);color:var(--cyan)}
+.box,#a p,#c p,#h li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+#a p{border-left:4px solid var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.box h3{font-size:1.15rem}
+.box dt{color:var(--pink);font-size:14px;font-weight:600;margin-top:12px}.box dd{margin:0}
+.box.pick{border-color:var(--pink);box-shadow:0 0 26px rgba(240,82,224,.35)}
+#c p:first-of-type{border-color:var(--pink);font-size:1.2rem}
+#d,#g{counter-reset:n}
+.q{margin-bottom:16px}
+#g .q h3::before{counter-increment:n;content:"0" counter(n) "  ";color:var(--pink)}
+.steps{border-left:2px solid var(--pink);padding-left:22px}
+.steps .box{position:relative;margin-bottom:14px}
+.steps .box::before{content:"";position:absolute;left:-30px;top:26px;width:14px;height:14px;border-radius:50%;background:var(--pink);box-shadow:0 0 12px var(--pink)}
+.steps h3{margin-bottom:0}
+#h ul{list-style:none;padding:0;display:grid;gap:14px}
+@media (max-width:760px){nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto}nav button{white-space:nowrap}header{grid-template-columns:1fr}.intro{padding-bottom:0}.stage{height:auto}.stage canvas{position:static;height:220px}.qr{position:static;display:block;transform:none}.ring{margin:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+.me{display:flex;justify-content:center;padding:24px 0}
+.pic{position:relative;width:min(400px,88vw);aspect-ratio:1}
+.pic .in{position:absolute;inset:22px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#5b2496,#12062b 75%);box-shadow:0 0 40px rgba(240,82,224,.55)}
+.pic img{position:absolute;width:88%;left:11%;top:6%;height:auto}
+.pic::before,.pic::after{content:"";position:absolute;border-radius:50%;animation:spin 5s linear infinite}
+.pic::before{inset:10px;background:conic-gradient(var(--pink),#7b2ff7,var(--cyan),transparent 80%,var(--pink));-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px))}
+.pic::after{inset:0;border:2px dashed var(--pink);opacity:.6;animation-duration:18s;animation-direction:reverse}
+header{align-items:center}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.scroll{overflow-x:auto;border-radius:12px}
+table{width:100%;min-width:780px;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th{background:rgba(240,82,224,.2);font-family:"Chakra Petch",sans-serif;text-align:left;padding:12px 14px;font-size:15px}
+td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top;font-size:16px;line-height:1.45}
+tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+td:first-child{font-weight:600;color:var(--cyan)}
+.badge{display:inline-block;padding:1px 11px;border:1px solid;border-radius:99px;font-weight:600;font-size:14px}
+.Minor{color:#6ee7a7}.Moderate{color:#ffd166}.Major{color:#ff6b8b}
+main p,.box dd{text-align:justify;hyphens:auto}
+.cert{margin:0 0 20px}.cert img{width:min(360px,100%);border-radius:12px;border:1px solid var(--line)}.cert figcaption{color:var(--muted);font-size:15px;margin-top:8px}
+/* hover-fx */
+.box,#a p,#c p,#h li,.cert,.btn,nav button,td{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background .25s ease,color .25s ease}
+@media (hover:hover){
+ .box:hover,#a p:hover,#c p:hover,#h li:hover,.cert:hover{transform:translateY(-6px) scale(1.012);border-color:var(--pink);background:rgba(44,20,92,.95);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 26px rgba(240,82,224,.45)}
+ .box:hover h3{text-shadow:0 0 14px rgba(86,212,255,.7)}
+ tbody tr:hover td{background:rgba(240,82,224,.16);color:#fff}
+ tbody tr:hover td:first-child{text-shadow:0 0 12px rgba(86,212,255,.8);box-shadow:inset 4px 0 0 var(--pink)}
+ .btn:hover{transform:translateY(-4px) scale(1.06);box-shadow:0 10px 30px rgba(240,82,224,.8),0 0 40px rgba(240,82,224,.6)}
+ .btn:active{transform:translateY(-1px) scale(1.02)}
+ nav button:hover{color:var(--text);border-color:var(--pink);transform:translateY(-2px);box-shadow:0 0 14px rgba(240,82,224,.5)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+main p,.box dd{hyphens:manual}
+.stage2{position:relative;height:300px;max-width:900px;margin:0 auto 26px}.stage2 canvas{width:100%;height:100%;display:block}@media (max-width:760px){.stage2{height:190px}}
+.ev{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:22px;align-items:start;margin-bottom:26px}.ev .cert{margin:0}
+.vid{position:relative;aspect-ratio:1280/624;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 0 30px rgba(240,82,224,.25);margin-bottom:18px}
+.vid video{width:100%;height:100%;display:block;object-fit:contain}
+.play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:0;background:linear-gradient(rgba(7,4,26,.2),rgba(7,4,26,.6));color:#fff;font:600 18px "Chakra Petch",sans-serif;cursor:pointer}
+.play span{width:90px;height:90px;border-radius:50%;background:var(--pink);display:grid;place-items:center;box-shadow:0 0 34px var(--pink);animation:pulse 2s infinite;transition:transform .25s}
+.play span::before{content:"";margin-left:8px;border-left:26px solid #17022b;border-block:16px solid transparent}
+.play:hover span,.play:focus-visible span{transform:scale(1.12)}
+@keyframes pulse{from{box-shadow:0 0 0 0 rgba(240,82,224,.6),0 0 34px var(--pink)}to{box-shadow:0 0 0 30px rgba(240,82,224,0),0 0 34px var(--pink)}}
+.demo .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.demo .chips span{border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:15px;color:var(--cyan)}
+#h .box p{background:none;border:0;padding:0;margin:0 0 12px;text-align:justify}
+.demo{margin-bottom:28px}
+.demo .sec{border-top:1px solid var(--line)!important;padding-top:12px!important;margin:0!important}
+@media (max-width:760px){.ev{grid-template-columns:1fr}.play{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.play span{animation:none}}
+.app{display:grid;grid-template-columns:minmax(190px,250px) 1fr;gap:22px;align-items:start;margin-bottom:28px}.phone{margin:0}
+.phone img{width:100%;height:auto;display:block;border-radius:26px;border:3px solid var(--line);box-shadow:0 0 30px rgba(240,82,224,.3)}
+.phone figcaption{color:var(--muted);font-size:15px;margin-top:8px;text-align:center}
+.app h4{color:var(--pink);font:600 15px "Chakra Petch",sans-serif;margin:14px 0 4px}
+#h .app ul{display:block;list-style:disc;margin:0 0 8px;padding-left:22px}
+#h .app li,#h .app li:hover{background:none!important;border:0!important;padding:1px 0!important;display:list-item;transform:none!important;box-shadow:none!important;border-radius:0}
+.app .sec{border-top:1px solid var(--line);padding-top:12px!important;margin:12px 0 0!important}
+@media (max-width:760px){.app{grid-template-columns:1fr}.phone{max-width:260px;margin:auto}}
+.play[hidden]{display:none!important}
+.student{max-width:1080px;margin:0 auto;padding:0 22px 80px}
+.sd{max-width:640px;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 32px 30px;box-shadow:0 0 30px rgba(240,82,224,.18);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.sd .t{font:600 15px "Chakra Petch",sans-serif;letter-spacing:.18em;color:var(--pink);border-bottom:1px solid var(--line);padding-bottom:14px;margin:0 0 4px}
+.sd dl{margin:0}.sd dt{font:600 12px "Chakra Petch",sans-serif;letter-spacing:.14em;color:var(--muted);margin-top:16px}
+.sd dd{margin:2px 0 0;font-size:18px;overflow-wrap:anywhere}.sd a{color:var(--cyan);text-decoration:none}.sd a:hover{text-decoration:underline}
+@media (hover:hover){.sd:hover{transform:translateY(-6px);border-color:var(--pink);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 26px rgba(240,82,224,.45)}}
+@media (prefers-reduced-motion:reduce){.sd{transition:none}}
+header{overflow-x:clip}
+.ad{display:grid;grid-template-columns:minmax(240px,400px) 1fr;gap:22px;align-items:start;margin-bottom:22px}
+.adimg{margin:0}.adimg img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);box-shadow:0 0 28px rgba(86,212,255,.22)}
+.adimg figcaption{color:var(--muted);font-size:15px;margin-top:8px}
+.ad .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.ad .chips span{border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:15px;color:var(--cyan)}
+.adm{margin-bottom:30px}.adm table{min-width:640px}
+.Strength{color:#6ee7a7}.Building{color:#ffd166}.Gap{color:#ff6b8b}.Target{color:var(--cyan)}
+@media (max-width:760px){.ad{grid-template-columns:1fr}}
+.refs li{line-height:1.5}.refs li span{display:block;color:var(--muted);font-size:16px;margin-top:6px}.refs a{color:var(--cyan);overflow-wrap:anywhere}
+.opt{display:grid;grid-template-columns:minmax(280px,440px) 1fr;gap:22px;align-items:start;margin:8px 0 28px}
+.covers{display:flex;gap:12px}.covers figure{margin:0;flex:1}
+.covers img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);box-shadow:0 0 24px rgba(86,212,255,.2)}
+.covers figcaption{color:var(--muted);font-size:14px;margin-top:6px;line-height:1.3}
+.opt .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.opt .chips span{border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:15px;color:var(--cyan)}
+@media (max-width:760px){.opt{grid-template-columns:1fr}}
+.hint{text-align:center;color:var(--muted);font-size:15px;letter-spacing:.03em;margin:-12px 0 26px;opacity:.85}
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<header>
+  <div class="intro">
+    <span class="tag">COMPUTER SCIENCE · UNISZA</span>
+    <h1>Muhammad Amir Danial Bin Ilham</h1>
+    <p>A Computer Science (Internet Computing) student at UniSZA, interested in cloud computing, networking and data analytics, aspiring to become a Cloud Security Engineer.</p>
+    <a class="btn fill" href="#portfolio">View portfolio</a>
+  </div>
+  <div class="me"><div class="pic"><div class="in"><img src="photo.webp" alt="Muhammad Amir Danial"></div></div></div>
+</header>
+<div class="stage">
+  <canvas id="hands" aria-hidden="true"></canvas>
+  <a class="qr" href="https://www.linkedin.com/in/amir-danial-b7b837396" target="_blank" rel="noopener">
+    <span class="ring"><svg viewBox="0 0 41 41" width="160" height="160" role="img" aria-label="LinkedIn QR code" shape-rendering="crispEdges" style="display:block;border-radius:8px"><rect width="41" height="41" fill="#fff"/><path fill="#000" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM27 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM24 5h1v1h-1zM25 5h1v1h-1zM27 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM19 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM27 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM26 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM26 11h1v1h-1zM27 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM15 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM30 12h1v1h-1zM33 12h1v1h-1zM35 12h1v1h-1zM36 12h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM25 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM33 13h1v1h-1zM34 13h1v1h-1zM36 13h1v1h-1zM4 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM29 14h1v1h-1zM31 14h1v1h-1zM32 14h1v1h-1zM33 14h1v1h-1zM35 14h1v1h-1zM36 14h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM33 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM7 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM27 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM33 16h1v1h-1zM35 16h1v1h-1zM36 16h1v1h-1zM5 17h1v1h-1zM6 17h1v1h-1zM9 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM31 17h1v1h-1zM35 17h1v1h-1zM5 18h1v1h-1zM7 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM32 18h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM33 19h1v1h-1zM34 19h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM13 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM33 20h1v1h-1zM34 20h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM11 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM33 21h1v1h-1zM35 21h1v1h-1zM36 21h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM29 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM34 22h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM9 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM24 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM32 23h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM33 24h1v1h-1zM34 24h1v1h-1zM35 24h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM24 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM30 25h1v1h-1zM34 25h1v1h-1zM36 25h1v1h-1zM7 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM35 26h1v1h-1zM36 26h1v1h-1zM5 27h1v1h-1zM8 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM15 27h1v1h-1zM19 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM30 27h1v1h-1zM33 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM12 29h1v1h-1zM15 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM35 29h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM14 30h1v1h-1zM18 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM19 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM35 31h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM19 32h1v1h-1zM20 32h1v1h-1zM21 32h1v1h-1zM22 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM34 32h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM12 33h1v1h-1zM13 33h1v1h-1zM15 33h1v1h-1zM16 33h1v1h-1zM17 33h1v1h-1zM18 33h1v1h-1zM20 33h1v1h-1zM21 33h1v1h-1zM23 33h1v1h-1zM27 33h1v1h-1zM28 33h1v1h-1zM31 33h1v1h-1zM33 33h1v1h-1zM34 33h1v1h-1zM36 33h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM13 34h1v1h-1zM14 34h1v1h-1zM15 34h1v1h-1zM19 34h1v1h-1zM20 34h1v1h-1zM21 34h1v1h-1zM25 34h1v1h-1zM26 34h1v1h-1zM27 34h1v1h-1zM28 34h1v1h-1zM29 34h1v1h-1zM30 34h1v1h-1zM31 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h1v1h-1zM16 35h1v1h-1zM17 35h1v1h-1zM18 35h1v1h-1zM21 35h1v1h-1zM22 35h1v1h-1zM23 35h1v1h-1zM26 35h1v1h-1zM28 35h1v1h-1zM30 35h1v1h-1zM31 35h1v1h-1zM32 35h1v1h-1zM36 35h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM13 36h1v1h-1zM14 36h1v1h-1zM15 36h1v1h-1zM17 36h1v1h-1zM18 36h1v1h-1zM20 36h1v1h-1zM21 36h1v1h-1zM22 36h1v1h-1zM23 36h1v1h-1zM25 36h1v1h-1zM29 36h1v1h-1zM30 36h1v1h-1zM32 36h1v1h-1zM34 36h1v1h-1z"/></svg></span>
+    Scan for my LinkedIn
+  </a>
+</div>
+<div class="stage2"><canvas id="cloud" aria-label="Cloud with padlock made of dots" role="img"></canvas></div>
+<p class="hint">Move your cursor over the hands and the cloud.</p>
+<div id="portfolio"></div>
+<nav role="tablist">
+  <button data-t="a">Background</button>
+  <button data-t="b">Career Exploration</button>
+  <button data-t="c">Selected Career</button>
+  <button data-t="d">Future Prospects</button>
+  <button data-t="e">Skills &amp; Gaps</button>
+  <button data-t="f">Development Plan</button>
+  <button data-t="g">Reflection</button>
+  <button data-t="h">Evidence &amp; References</button>
+</nav>
+<main>
+<section id="a">
+  <h2>My Academic Background, Interests and Career Direction</h2>
+  <p>I am a Computer Science (Internet Computing) student at UniSZA taking Special Topics in Computer Network Security (CSA30203), with coursework covering programming, databases, web and mobile apps, distributed systems, IoT and network security. I am especially interested in Cloud Computing, Data Analytics and Networking. I also have hands-on experience building projects using Python, PHP (Laravel), Flutter/Dart, Java and C/C++ for microcontrollers, along with databases, APIs and sensor/vision prototypes. Personally, my biggest strength is adapting quickly when project requirements or feedback change, backed by step-by-step problem-solving, teamwork and clear presentation skills.</p>
+  <p>I enjoy practical work that connects systems across networks to the cloud and turns raw data into useful insights. My early career goal is to build strong skills in cloud, data analytics and networking while keeping network security in mind, aiming toward roles such as Cloud Security Engineer, Network Security Engineer or Security Analytics Specialist.</p>
+</section>
+<section id="b">
+  <h2>Career Exploration</h2>
+  <div class="scroll"><table>
+    <tr><th>Item</th><th>Cloud Security Engineer</th><th>Network Security Engineer</th><th>Security Analytics Specialist</th></tr>
+    <tr><th>Responsibilities</th><td>Secures cloud environments by managing access rules (IAM), setting up virtual networks and encryption, and checking configurations to prevent exposure.</td><td>Keeps networks safe and reliable by configuring firewalls, VPNs, IDS/IPS and network segmentation to control traffic and block unauthorized access.</td><td>Analyzes security logs, network telemetry and threat data to spot anomalies early, investigate alerts and support faster incident response.</td></tr>
+    <tr><th>Technical skills</th><td>Cloud platforms (AWS/Azure), networking (VPC, TLS), Python/Bash scripting, log analysis.</td><td>TCP/IP, routing and switching, VLANs, traffic monitoring.</td><td>SQL, Python, data analysis, SIEM tools, log monitoring.</td></tr>
+    <tr><th>Personal skills</th><td>Adaptability, structured troubleshooting, teamwork.</td><td>Calm step-by-step troubleshooting, attention to detail, clear technical notes.</td><td>Curiosity, critical thinking, clear explanation of findings.</td></tr>
+    <tr><th>Certifications</th><td>CompTIA Security+, AWS Certified Security – Specialty. (Microsoft retired its Azure Security Engineer Associate certification on 31 August 2026.)</td><td>CompTIA Network+, CompTIA Security+, Cisco CCNA/CCNP Security.</td><td>CompTIA Security+, CySA+, SIEM certifications.</td></tr>
+    <tr><th>Industries</th><td>Cloud, fintech, healthcare, semiconductor and tech firms.</td><td>Telcos, banks, manufacturing, public and enterprise sectors.</td><td>Banking, e-commerce, MSSPs, large enterprises.</td></tr>
+    <tr><th>Career progression</th><td>Cloud/System Admin → Cloud Security Engineer → Cloud Security Architect.</td><td>Junior Network Engineer → Network Security Engineer → Senior Security Architect.</td><td>SOC/Data Analyst → Security Analytics Specialist → Lead Threat Intelligence or Security Data Engineer.</td></tr>
+  </table></div>
+</section>
+<section id="c">
+  <h2>Selected Career: Cloud Security Engineer</h2>
+  <p>I chose Cloud Security Engineer as my preferred career pathway because it brings together my three main interests, Cloud Computing, Networking and Data Analytics, while letting me work on the real infrastructure that modern apps rely on. This choice fits my Computer Science (Internet Computing) background at UniSZA, where I have built projects involving cloud databases and authentication, such as my <em>Smart Student Planner</em> app using Firebase Authentication and Cloud Firestore, session-based web modules in Laravel, distributed database replication and my <em>Smart Pothole Detection</em> prototype that sends camera and GPS data for processing. Working on these systems, alongside analysing cloud and Zero Trust controls in my Optus Data Breach cybersecurity assignment, showed me that building a working system is only half the task: securing access and data is equally important.</p>
+  <p>Network security is central to this role because cloud platforms rely on virtual networks, APIs and encrypted connections to move data safely. Key security responsibilities include configuring Virtual Private Clouds (VPCs) and firewall rules, enforcing least-privilege Identity and Access Management (IAM), securing APIs and authentication, encrypting data in transit (TLS) and monitoring cloud logs for misconfigurations or unauthorized access.</p>
+</section>
+<section id="d">
+  <h2>Future Prospects and Emerging Developments</h2>
+  <h3>Zero Trust and AI-driven security automation</h3>
+  <p>As cloud systems grow bigger and more connected, two key trends are changing the role of a Cloud Security Engineer: Zero Trust security, and AI-driven threat detection with security automation. Instead of assuming everything inside a network is safe, Zero Trust means checking every user, device and connection continuously, something I also looked into when studying cloud security for the Optus Data Breach assignment. Meanwhile, AI and automation are shifting day-to-day work from manual checking to faster alert sorting and automated fixes for common cloud mistakes.</p>
+  <h3>New knowledge and skills that will matter</h3>
+  <p>Future Cloud Security Engineers will need skills that go beyond basic network and server setup. On the Zero Trust side, understanding Identity and Access Management (IAM), micro-segmentation and secure API/access controls will be crucial. On the analytics and automation side, which matches my interest in Data Analytics, knowing how to review security logs and alerts, check automated fixes so nothing breaks, and secure cloud configurations early will become much more important.</p>
+</section>
+<section id="e">
+  <h2>Transferable Skills and Competency Gaps</h2>
+  <div class="scroll"><table>
+    <tr><th>Career requirement</th><th>My current capability</th><th>Evidence</th><th>Gap</th><th>Improvement needed</th></tr>
+    <tr><td>Programming &amp; Scripting</td><td>Intermediate</td><td>Web/mobile development coursework, Laravel modules, and distributed simulation projects</td><td>Minor</td><td>Write automation and security-focused scripts (e.g., Python/Bash) for cloud tasks</td></tr>
+    <tr><td>Database &amp; Data Protection</td><td>Intermediate</td><td>Database coursework, Laravel/Firestore data handling, and distributed database simulation</td><td>Minor</td><td>Learn cloud database security controls such as encryption at rest/in transit, access policies, and backups</td></tr>
+    <tr><td>Cloud Platforms &amp; IAM</td><td>Beginner</td><td>Built <em>Smart Student Planner</em> using Firebase/Google Cloud authentication and database services</td><td>Major</td><td>Gain hands-on practice with AWS/Azure/GCP IAM policies, VPCs, and cloud security controls</td></tr>
+    <tr><td>Network &amp; Cloud Security</td><td>Beginner to Intermediate</td><td>Networking &amp; distributed systems coursework plus Optus Data Breach security analysis</td><td>Moderate</td><td>Practice firewall/VPC segmentation, TLS/encryption setup, and cloud misconfiguration checks</td></tr>
+    <tr><td>Log Analysis &amp; Data Analytics</td><td>Intermediate</td><td>Data/analytics coursework and troubleshooting application/system behavior</td><td>Minor</td><td>Learn cloud log monitoring, security alerting, and basic SIEM/analytics workflows</td></tr>
+    <tr><td>Teamwork, Communication &amp; Project Management</td><td>Intermediate to Strong</td><td>Group leader for <em>Web Services</em> project/video presentation and <em>Social and Professional Ethics</em> project</td><td>Minor</td><td>Translate team coordination into incident response and cross-team security collaboration</td></tr>
+    <tr><td>Industry Certifications</td><td>None</td><td>No formal cloud or cybersecurity certification obtained yet</td><td>Major</td><td>Target foundational credentials such as cloud fundamentals or CompTIA Security+</td></tr>
+  </table></div>
+</section>
+<section id="f">
+  <h2>Personal Career Development Plan</h2>
+  <div class="scroll"><table>
+    <tr><th>Goal</th><th>Action</th><th>Expected evidence</th><th>Timeline</th></tr>
+    <tr><td>Improve security &amp; cloud fundamentals</td><td>Complete an introductory cybersecurity and cloud foundations course (such as Google Cybersecurity or AWS Cloud Practitioner modules) alongside my university coursework</td><td>Course completion certificates and revision notes</td><td>Months 1–3</td></tr>
+    <tr><td>Build hands-on cloud &amp; database security skills</td><td>Practice setting up IAM least-privilege rules, VPC firewall policies, TLS encryption, and database access controls in free-tier cloud labs using setups similar to my <em>Smart Student Planner</em> and Laravel apps</td><td>Working lab setups, saved config files, and short reflection notes</td><td>Months 2–4</td></tr>
+    <tr><td>Strengthen security scripting &amp; log monitoring</td><td>Write Python and Bash scripts to parse system logs and practice basic cloud/network log monitoring</td><td>Working scripts and sample log analysis reports</td><td>Months 4–6</td></tr>
+    <tr><td>Develop a cloud security portfolio</td><td>Document my cloud security labs, hardened web/database architectures, and security case studies in a dedicated GitHub repository and LinkedIn profile</td><td>Public GitHub repository links and updated LinkedIn profile</td><td>Months 5–7</td></tr>
+    <tr><td>Gain practical industry experience</td><td>Apply for and complete my industrial training in Cloud Engineering, System Administration, or IT Infrastructure/Security (targeting tech firms in Penang or Klang Valley)</td><td>Internship completion report, supervisor evaluation, and project summary</td><td>Months 7–12</td></tr>
+    <tr><td>Expand professional network &amp; industry exposure</td><td>Join beginner Capture-the-Flag (CTF) challenges, cloud security webinars, and campus tech club activities (such as Kelab Codex)</td><td>Event participation records, CTF write-ups, and LinkedIn connections</td><td>Ongoing (Months 1–12)</td></tr>
+    <tr><td>Earn an entry-level industry certification</td><td>Study for and sit an entry-level certification such as CompTIA Security+ or an associate cloud security credential after gaining internship experience</td><td>Official certification badge and exam score report</td><td>Months 12–18</td></tr>
+  </table></div>
+</section>
+<section id="g">
+  <h2>Personal Reflection</h2>
+  <h3>What did I learn about my selected career?</h3><p>Before this, I assumed a Cloud Security Engineer mainly sets up firewalls. Reading job advertisements showed me that the role is mostly about controlling who can access what (IAM), how traffic moves between services, and what the logs reveal.</p>
+  <h3>How has my understanding of network security changed?</h3><p>I used to see network security as basic routing and perimeter defence. Studying the Optus data breach in my cybersecurity assignment showed me that a strong perimeter is not enough. I now see network security as verifying every user and connection (Zero Trust), encrypting data in transit and watching logs for unusual activity.</p>
+  <h3>Which existing skills could help me enter this career?</h3><p>My strongest base is programming and databases. I built <em>Smart Student Planner</em> with Firebase Authentication and Cloud Firestore, and in <em>G-Halal Touch</em> I used role-based access, email verification and upload limits. Leading the Web Services group project also taught me to coordinate a team, which matters during incident response.</p>
+  <h3>What is my most important competency gap?</h3><p>My most important gap is hands-on cloud security. I have used cloud authentication and databases, but I have not yet configured IAM policies, VPC firewall rules or encryption myself, and I hold no certification. This matters most because these are the daily tasks of the role.</p>
+  <h3>What is the first action I am personally committed to taking?</h3><p>I will start an introductory cloud and cybersecurity course now and finish its IAM module by January. By the end of January I will also build a small free-tier lab with one VPC and one least-privilege IAM role, review its logs every week, and document it in a public GitHub repository.</p>
+</section>
+<section id="h">
+  <h2>Supporting Evidence and References</h2>
+  <h3>Job advertisement: Cloud Security Engineer</h3>
+  <div class="ad">
+    <figure class="adimg"><img src="job-ad-cloud-security.webp" alt="Cloud Security Engineer job advertisement by Virtual Calibre Sdn Bhd on Indeed"><figcaption>Indeed Malaysia. Accessed 21 December 2026.</figcaption></figure>
+    <div class="box">
+      <h3>Virtual Calibre Sdn Bhd · Kuala Lumpur</h3>
+      <div class="chips"><span>Contract</span><span>RM 6,000 – RM 10,000 a month</span><span>Source: Indeed Malaysia</span></div>
+      <p>This real advertisement asks a Cloud Security Engineer to support security incident investigations on cloud workloads, work with engineering teams on secure deployments and compliance, and support audits and security assessments. It requires experience with AWS security services, the AWS Well-Architected framework and CSPM, plus 3–10 years of related experience.</p>
+      <p>It confirms the tasks I described in Career Exploration, and it shows me where I stand today. The table compares each requirement with my own skills and plan.</p>
+    </div>
+  </div>
+  <div class="scroll adm"><table>
+    <tr><th>What the advertisement asks for</th><th>My status</th><th>Where I am heading</th></tr>
+      <tr><td>Support security incident investigations on cloud workloads</td><td><span class="badge Building">Building</span></td><td>Log analysis coursework (Intermediate); log-parsing scripts in my plan, months 4–6</td></tr>
+      <tr><td>Work with engineering teams on secure cloud deployments</td><td><span class="badge Strength">Strength</span></td><td>Group leader in team projects such as Web Services</td></tr>
+      <tr><td>Support audits and cloud security assessments</td><td><span class="badge Building">Building</span></td><td>Optus Data Breach security analysis</td></tr>
+      <tr><td>Experience in AWS security services</td><td><span class="badge Gap">Gap</span></td><td>IAM and VPC lab in the free tier, plus AWS Cloud Practitioner modules</td></tr>
+      <tr><td>Experience in the AWS Well-Architected framework</td><td><span class="badge Gap">Gap</span></td><td>To study once my cloud foundations course is done</td></tr>
+      <tr><td>CSPM (cloud security posture management)</td><td><span class="badge Gap">Gap</span></td><td>New to me; it matches the cloud misconfiguration checks in my plan</td></tr>
+      <tr><td>3–10 years of related experience</td><td><span class="badge Target">Target</span></td><td>Long-term target; I start with an internship in months 7–12</td></tr>
+  </table></div>
+  <h3>Network security assignment: Optus Data Breach</h3>
+  <div class="opt">
+    <div class="covers">
+      <figure><img src="optus-case-1.webp" alt="Cover of my Optus data breach case study: Analytical Network Security Case"><figcaption>Part 1: Analytical Network Security Case</figcaption></figure>
+      <figure><img src="optus-case-2.webp" alt="Cover of my Optus data breach report: Security Problem and Proposed Solution"><figcaption>Part 2: Security Problem and Proposed Solution</figcaption></figure>
+    </div>
+    <div class="box">
+      <h3>Optus Data Breach: Cloud and API Data Breach, September 2022</h3>
+      <p>For my network security course I analysed the September 2022 Optus data breach, a reported cloud and API breach. The work has two parts: an analytical case study of the breach and its security implications, and a security problem and proposed solution that sets out a practical layered response.</p>
+      <div class="chips"><span>Case study</span><span>Cloud and API security</span><span>Zero Trust</span><span>Layered response</span></div>
+      <p>Studying how a weak cloud or API control can expose customer data showed me that building a working system is only half the task. It is why access control, API security and monitoring are central to my Cloud Security Engineer plan.</p>
+    </div>
+  </div>
+  <h3>Certificate: Microsoft Excel Workshop</h3>
+  <div class="ev">
+    <figure class="cert"><img src="evidence-excel-workshop.webp" alt="Microsoft Excel Workshop participation certificate"><figcaption>Participation certificate, 3 October 2026, organised by FOSSAC with UniSZA HEPA.</figcaption></figure>
+    <div class="box">
+      <h3>What I learned</h3>
+      <p>In this hands-on workshop I practised writing formulas with absolute references (such as $E$2), using core functions (SUM, AVERAGE, MIN/MAX and COUNT), sorting and filtering records, splitting data with Text to Columns, and controlling input with dropdown lists (data validation).</p>
+      <p>These skills support my interest in data analytics. Cleaning, organising and summarising data is also the first step in reading logs and reports, which cloud security work depends on.</p>
+    </div>
+  </div>
+  <h3>Project demo: G-Halal Touch</h3>
+  <div class="vid">
+    <video id="demo" preload="none" playsinline poster="g-halal-poster.webp" aria-label="G-Halal Touch demo video"><source src="g-halal-demo.mp4" type="video/mp4"></video>
+    <button class="play" type="button" aria-label="Play the G-Halal Touch demo video"><span></span><b>Watch the demo · 9:50</b></button>
+  </div>
+  <div class="box demo">
+    <h3>G-Halal Touch: Halal Awareness System</h3>
+    <p>G-Halal Touch is a web platform that helps consumers learn how to recognise halal products and make confident choices. I built it for my Internet Programming Framework course, one module for each user function, and published it on the university hosting server.</p>
+    <p>The demo follows the main user groups. Consumers register and verify their account by email, read learning content and halal guidance, join campaigns, take quizzes that build an awareness score, record product checks and send enquiries that are tracked with a ticket number. Administrators and experts manage content, campaigns, quizzes and enquiries, update ticket statuses, view reports that can be downloaded as CSV and opened in Excel, and maintain system categories.</p>
+    <div class="chips"><span>Email-verified registration</span><span>Learning and guidance</span><span>Campaigns</span><span>Quizzes</span><span>Product checklist</span><span>Enquiry tickets</span><span>Reports</span><span>Role-based access</span></div>
+    <p class="sec"><strong>Security relevance:</strong> the system gives each role its own menu and permissions, verifies new accounts by email, limits uploads to JPG, PNG or WEBP files of at most 2 MB, and asks for confirmation before deleting data. These are the same ideas of controlling access and validating input that I want to apply on a larger scale as a Cloud Security Engineer.</p>
+  </div>
+  <h3>My First StudyFlow Smart Student Planner App</h3>
+  <div class="app">
+    <figure class="phone"><img src="studyflow-home.webp" alt="StudyFlow home screen showing subjects, completion and next exam"><figcaption>StudyFlow home screen</figcaption></figure>
+    <div class="box">
+      <h3>StudyFlow: Smart Student Planner</h3>
+      <p>A productivity-focused mobile app designed to streamline academic scheduling and progress tracking. Its dashboard highlights core metrics (enrolled subjects, completion rate and next exam), a daily study flow widget and recent subjects, with quick navigation across Home, Subjects, Plan, Scan and Settings.</p>
+      <h4>Key features</h4>
+      <ul><li>Academic summary cards: subjects, completion rate and exam countdown</li><li>Daily study progress and active session overview</li><li>Recent subjects list with progress indicators</li><li>Bottom navigation bar for fast switching between core modules</li></ul>
+      <h4>Backend and data integration</h4>
+      <ul><li><strong>Firebase Authentication:</strong> user identity verification and scoped student sessions</li><li><strong>Cloud Firestore:</strong> cloud storage and live synchronisation for coursework and completion state</li></ul>
+      <p class="sec"><strong>Security relevance:</strong> verifying each user and limiting a session to that student's own data is a first step towards the identity and access management I want to master as a Cloud Security Engineer.</p>
+    </div>
+  </div>
+  <h3>References</h3>
+  <ul class="refs">
+    <li>CompTIA. (n.d.). <em>CompTIA Security+ certification</em>. <a href="https://www.comptia.org/certifications/security" target="_blank" rel="noopener">https://www.comptia.org/certifications/security</a>. Accessed 18 December 2026.<span>Entry-level security certification. CompTIA lists Network+ and two years in a security or systems administrator role as recommended experience.</span></li>
+    <li>Amazon Web Services. (n.d.). <em>AWS Certified Security – Specialty</em>. <a href="https://aws.amazon.com/certification/certified-security-specialty/" target="_blank" rel="noopener">https://aws.amazon.com/certification/certified-security-specialty/</a>. Accessed 18 December 2026.<span>AWS intends this exam for experienced people with five years of IT security experience and two or more years of hands-on experience securing AWS workloads.</span></li>
+    <li>Microsoft. (n.d.). <em>Microsoft Certified: Azure Security Engineer Associate</em>. Microsoft Learn. <a href="https://learn.microsoft.com/en-us/credentials/certifications/azure-security-engineer/" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/credentials/certifications/azure-security-engineer/</a>. Accessed 18 December 2026.<span>This certification and its exam were retired on 31 August 2026, so I no longer list it as a target.</span></li>
+  </ul>
+</section>
+</main>
+<div class="student">
+  <div class="sd">
+    <p class="t">STUDENT DETAILS</p>
+    <dl>
+      <dt>NAME</dt><dd>Muhammad Amir Danial Bin Ilham</dd>
+      <dt>PROGRAMME</dt><dd>Computer Science (Internet Computing)</dd>
+      <dt>COURSE</dt><dd>CSA30203 – Special Topics in Computer Network Security</dd>
+      <dt>INSTITUTION</dt><dd>Universiti Sultan Zainal Abidin</dd>
+      <dt>EMAIL</dt><dd><a href="mailto:danialamir1608@gmail.com">danialamir1608@gmail.com</a></dd>
+    </dl>
+  </div>
+</div>
+<script>
+const tabs=[...document.querySelectorAll('nav button')];
+function show(id){
+  document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==id);
+  tabs.forEach(b=>{b.setAttribute('role','tab');b.setAttribute('aria-selected',b.dataset.t===id)});
+}
+tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));
+show('a');
+
+/* Jadual ditukar jadi kad. Edit teks dalam jadual seperti biasa. */
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html)e.innerHTML=html;return e};
+function cards(id,build){
+  const t=document.querySelector('#'+id+' table');if(!t)return;
+  const rows=[...t.rows].map(r=>[...r.cells].map(c=>c.innerHTML));
+  t.parentElement.replaceWith(build(rows));
+}
+cards('b',r=>{const g=el('div','grid');r[0].slice(1).forEach((name,i)=>{
+  g.append(el('article','box'+(i===0?' pick':''),'<h3>'+name+'</h3><dl>'+r.slice(1).map(x=>'<dt>'+x[0]+'</dt><dd>'+x[i+1]+'</dd>').join('')+'</dl>'))});return g});
+const list=cls=>r=>{const g=el('div',cls);r.slice(1).forEach(x=>g.append(el('article','box','<h3>'+x[0]+'</h3><dl>'+x.slice(1).map((v,i)=>'<dt>'+r[0][i+1]+'</dt><dd>'+v+'</dd>').join('')+'</dl>')));return g};
+document.querySelectorAll('#e td:nth-child(4)').forEach(t=>{const v=t.textContent.trim();t.innerHTML='<span class="badge '+v+'">'+v+'</span>'});
+document.querySelectorAll('#d h3,#g h3').forEach(h=>{const b=el('div','box q'),p=h.nextElementSibling;h.before(b);b.append(h,p)});
+
+/* Tangan titik: titik bergerak bila kena cursor */
+const c=document.getElementById('hands'),x=c.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let dots=[],W,H,mx=-999,my=-999;let awake=true,vis=true;
+/* setiap bahagian tangan: x,y,jejari */
+const LEFT=[
+ [[232,205,17],[262,243,13],[270,272,10],[266,296,7]],
+ [[240,196,19],[292,232,14],[310,268,11],[312,297,7.5]],
+ [[-40,128,66],[60,142,52],[150,160,31],[180,166,30]],
+ [[180,166,31],[225,172,39],[262,183,30]],
+ [[195,190,21],[232,224,15],[266,236,10],[290,237,7]],
+ [[255,188,22],[305,213,15],[332,246,11.5],[340,278,7.5]],
+ [[245,166,22],[300,176,17],[345,200,12],[388,216,8]]];
+const RIGHT=[
+ [[1070,264,66],[965,240,48],[910,224,31],[860,222,33]],
+ [[900,222,31],[850,222,36],[806,222,40]],
+ [[848,256,15],[815,274,13],[786,284,11],[766,283,9.5]],
+ [[795,251,11.5],[762,266,10.5],[742,285,9],[735,305,8]],
+ [[792,230,13],[752,243,11],[724,262,10],[712,287,8.5]],
+ [[790,208,13.5],[745,214,11.5],[712,228,10.5],[694,250,9]],
+ [[790,186,14],[735,188,12],[690,193,11],[648,198,8.5]]];
+function paint(g,p,grow,color,dy,k){
+  g.fillStyle=color;
+  for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1];
+    for(let t=0;t<=1;t+=.04){g.beginPath();g.arc(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t+(a[2]+(b[2]-a[2])*t)*dy,(a[2]+(b[2]-a[2])*t)*k+grow,0,7);g.fill()}}
+}
+function build(){
+  awake=true;W=c.clientWidth;H=c.clientHeight;const r=devicePixelRatio||1;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);
+  const o=document.createElement('canvas');o.width=1000;o.height=400;const g=o.getContext('2d',{willReadFrequently:true});
+  [...LEFT,...RIGHT].forEach(p=>{
+    paint(g,p,5,'rgb(70,0,0)',0,1);       /* tepi: titik halus */
+    paint(g,p,0,'rgb(170,0,0)',0,1);      /* isi */
+    paint(g,p,0,'rgb(255,0,0)',-.3,.55);  /* cahaya */
+  });
+  const d=g.getImageData(0,0,1000,400).data,s=Math.min(W/1000,H/400),ox=(W-1000*s)/2,oy=(H-400*s)/2;
+  const sx=s<.6?6:4, sy=s<.6?6.8:4.6;
+  dots=[];
+  for(let j=4;j<400;j+=sy)for(let i=3;i<1000;i+=sx){
+    const k=((j|0)*1000+(i|0))*4; if(d[k+3]<128)continue;
+    const v=d[k], hx=ox+i*s, hy=oy+j*s;
+    dots.push({hx,hy,x:hx,y:hy,vx:0,vy:0,r:Math.max(.4,(v>215?1.6:v>130?1.1:.55)*(s<.6?s*1.6:s)),col:v>130?'#fff':'#b9a9e8'});
+  }
+}
+function draw(){
+  if(!vis||(mx<-900&&!awake)){requestAnimationFrame(draw);return}
+  awake=false;x.clearRect(0,0,W,H);
+  const G=new Map();
+  for(const p of dots){
+    const dx=p.x-mx,dy=p.y-my,q=Math.hypot(dx,dy);
+    if(q<60&&q>0){const f=(60-q)/60*1.6;p.vx+=dx/q*f;p.vy+=dy/q*f}
+    p.vx=(p.vx+(p.hx-p.x)*.04)*.86;p.vy=(p.vy+(p.hy-p.y)*.04)*.86;p.x+=p.vx;p.y+=p.vy;
+    const off=Math.abs(p.x-p.hx)+Math.abs(p.y-p.hy);
+    if(off>.05||Math.abs(p.vx)+Math.abs(p.vy)>.02)awake=true;
+    const k=off>4?'#f052e0':p.col;let a=G.get(k);if(!a)G.set(k,a=[]);a.push(p);
+  }
+  for(const [k,a] of G){x.fillStyle=k;x.beginPath();for(const p of a){x.moveTo(p.x+p.r,p.y);x.arc(p.x,p.y,p.r,0,7)}x.fill()}
+  requestAnimationFrame(draw);
+}
+const stage=c.parentElement;
+stage.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top});
+['pointerleave','pointerup','pointercancel'].forEach(n=>stage.addEventListener(n,()=>{mx=my=-999}));
+addEventListener('resize',build);build();requestAnimationFrame(draw);new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)awake=true}).observe(c);
+</script>
+<script>
+/* Latar: hujan nombor binari 0 1 */
+(()=>{
+  const c=document.getElementById('rain'),x=c.getContext('2d');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SIZE=11,GAP=innerWidth<760?26:18,LEN=innerWidth<760?10:14;
+  let drops=[],W,H,last=0;
+  function reset(){
+    W=c.width=innerWidth;H=c.height=innerHeight;
+    drops=Array.from({length:Math.ceil(W/GAP)},()=>({y:Math.random()*(H+200),v:.6+Math.random()*1.2,bits:Array.from({length:LEN},()=>Math.random()<.5?'0':'1')}));
+    render(0);
+  }
+  function render(dt){
+    x.clearRect(0,0,W,H);x.font=SIZE+'px monospace';
+    drops.forEach((d,i)=>{
+      d.y+=d.v*dt;
+      if(d.y-LEN*SIZE>H)d.y=-Math.random()*200;
+      if(Math.random()<.04)d.bits[Math.random()*LEN|0]=Math.random()<.5?'0':'1';
+      d.bits.forEach((b,j)=>{
+        x.fillStyle=j?`rgba(150,110,255,${.34*(1-j/LEN)})`:'rgba(86,212,255,.75)';
+        x.fillText(b,i*GAP,d.y-j*SIZE);
+      });
+    });
+  }
+  function loop(t){requestAnimationFrame(loop);if(t-last<32)return;render(Math.min((t-last)/16,3));last=t}
+  addEventListener('resize',reset);reset();
+  if(!still)requestAnimationFrame(loop);
+})();
+</script>
+<script>
+/* Awan dengan mangga: titik, lari bila kena cursor */
+(()=>{
+const c=document.getElementById('cloud'),x=c.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let dots=[],W,H,mx=-999,my=-999;let awake=true,vis=true;
+const C=[[330,205,78],[430,150,100],[565,160,92],[665,205,68],[260,235,52],[730,242,46]];
+function shape(g){
+  const blob=(grow,col)=>{g.fillStyle=col;C.forEach(([a,b,r])=>{g.beginPath();g.arc(a,b,r+grow,0,7);g.fill()});
+    g.beginPath();g.roundRect(250-grow,200-grow,490+2*grow,92+2*grow,46+grow);g.fill()};
+  blob(5,'rgb(70,0,0)');blob(0,'rgb(170,0,0)');
+  g.strokeStyle='rgb(255,0,0)';g.lineWidth=9;g.lineCap='round';
+  [[430,150,100,3.5,5.1],[565,160,92,4.0,5.3],[330,205,78,3.3,4.6]].forEach(([a,b,r,s,e])=>{g.beginPath();g.arc(a,b,r-10,s,e);g.stroke()});
+  g.globalCompositeOperation='destination-out';
+  g.beginPath();g.roundRect(446,178,108,104,18);g.fill();g.beginPath();g.arc(500,205,46,Math.PI,0);g.fill();
+  g.globalCompositeOperation='source-over';
+  g.fillStyle='rgb(235,255,0)';g.strokeStyle='rgb(235,255,0)';
+  g.beginPath();g.roundRect(458,205,84,68,12);g.fill();
+  g.lineWidth=13;g.lineCap='butt';g.beginPath();g.moveTo(474,208);g.lineTo(474,190);g.arc(500,190,26,Math.PI,0);g.lineTo(526,208);g.stroke();
+  g.globalCompositeOperation='destination-out';
+  g.beginPath();g.arc(500,232,8,0,7);g.fill();g.fillRect(496,232,8,24);
+  g.globalCompositeOperation='source-over';
+}
+function build(){
+  awake=true;W=c.clientWidth;H=c.clientHeight;const r=devicePixelRatio||1;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);
+  const o=document.createElement('canvas');o.width=1000;o.height=360;const g=o.getContext('2d',{willReadFrequently:true});
+  shape(g);
+  const d=g.getImageData(0,0,1000,360).data,s=Math.min(W/1000,H/360),ox=(W-1000*s)/2,oy=(H-360*s)/2;
+  const sx=s<.6?6:4,sy=s<.6?6.8:4.6;dots=[];
+  for(let j=3;j<360;j+=sy)for(let i=3;i<1000;i+=sx){
+    const k=((j|0)*1000+(i|0))*4;if(d[k+3]<128)continue;
+    const v=d[k],lock=d[k+1]>128,hx=ox+i*s,hy=oy+j*s;
+    dots.push({hx,hy,x:hx,y:hy,vx:0,vy:0,r:Math.max(.4,(v>215?1.6:v>130?1.1:.55)*(s<.6?s*1.6:s)),col:lock?(v>215?'#9be8ff':'#56d4ff'):(v>130?'#fff':'#b9a9e8')});
+  }
+}
+function draw(){
+  if(!vis||(mx<-900&&!awake)){requestAnimationFrame(draw);return}
+  awake=false;x.clearRect(0,0,W,H);
+  const G=new Map();
+  for(const p of dots){
+    const dx=p.x-mx,dy=p.y-my,q=Math.hypot(dx,dy);
+    if(q<60&&q>0){const f=(60-q)/60*1.6;p.vx+=dx/q*f;p.vy+=dy/q*f}
+    p.vx=(p.vx+(p.hx-p.x)*.04)*.86;p.vy=(p.vy+(p.hy-p.y)*.04)*.86;p.x+=p.vx;p.y+=p.vy;
+    const off=Math.abs(p.x-p.hx)+Math.abs(p.y-p.hy);
+    if(off>.05||Math.abs(p.vx)+Math.abs(p.vy)>.02)awake=true;
+    const k=off>4?'#f052e0':p.col;let a=G.get(k);if(!a)G.set(k,a=[]);a.push(p);
+  }
+  for(const [k,a] of G){x.fillStyle=k;x.beginPath();for(const p of a){x.moveTo(p.x+p.r,p.y);x.arc(p.x,p.y,p.r,0,7)}x.fill()}
+  requestAnimationFrame(draw);
+}
+const st=c.parentElement;
+st.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top});
+['pointerleave','pointerup','pointercancel'].forEach(n=>st.addEventListener(n,()=>{mx=my=-999}));
+addEventListener('resize',build);build();requestAnimationFrame(draw);new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)awake=true}).observe(c);
+})();
+</script>
+<script>
+(()=>{const v=document.getElementById('demo'),b=document.querySelector('.play');
+if(!v||!b)return;
+b.onclick=()=>{v.controls=true;b.hidden=true;v.play().catch(()=>{v.controls=true})};
+v.addEventListener('ended',()=>{b.hidden=false})})();
+</script>
+</body>
+</html>
